@@ -1,747 +1,695 @@
 /* ==========================================================================
-   MONIKA G. — Portfolio Interactions (Pure Vanilla JavaScript)
-   Zero dependencies · Accessible · Respects prefers-reduced-motion
+   MONIKA G. — Neo-Editorial Motion & Interaction Engine (Vanilla JS)
+   Zero dependencies · Single rAF loop · Full prefers-reduced-motion support
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
   document.documentElement.classList.add('js-ready');
 
   /* ------------------------------------------------------------------------
-     0. Light / Dark Theme Toggle (Persistence + OS Preference + Smooth Fade)
+     1. Dual-Theme Switch (localStorage + OS preference + smooth crossfade)
      ------------------------------------------------------------------------ */
-  const themeToggle = document.getElementById('themeToggle');
+  const themeBtn = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  let transitionTimer = null;
+  const osDark = window.matchMedia('(prefers-color-scheme: dark)');
+  let themeTimer = null;
 
-  const getStoredTheme = () => {
+  const readSavedTheme = () => {
     try {
-      const value = localStorage.getItem('theme');
-      return value === 'light' || value === 'dark' ? value : null;
+      const v = localStorage.getItem('monika-theme') || localStorage.getItem('theme');
+      return v === 'light' || v === 'dark' ? v : null;
     } catch {
       return null;
     }
   };
 
-  const applyTheme = (theme, { persist = false, animate = false } = {}) => {
+  const setTheme = (theme, { persist = false, animate = false } = {}) => {
     const root = document.documentElement;
-    if (animate && !prefersReducedMotion) {
-      root.classList.add('theme-transitioning');
-      window.clearTimeout(transitionTimer);
-      transitionTimer = window.setTimeout(() => {
-        root.classList.remove('theme-transitioning');
-      }, 380);
+    if (animate && !reduced) {
+      root.classList.add('theme-shifting');
+      window.clearTimeout(themeTimer);
+      themeTimer = window.setTimeout(() => root.classList.remove('theme-shifting'), 400);
     }
-
     root.setAttribute('data-theme', theme);
-    if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#171917' : '#F5F3EE');
-    }
-
-    if (themeToggle) {
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0E1522' : '#F1EFE9');
+    if (themeLabel) themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+    if (themeBtn) {
       const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-      themeToggle.setAttribute('aria-label', label);
-      themeToggle.setAttribute('title', label);
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
     }
-
     if (persist) {
-      try {
-        localStorage.setItem('theme', theme);
-      } catch {
-        // Ignore storage errors (e.g., private browsing restrictions)
-      }
+      try { localStorage.setItem('monika-theme', theme); } catch {}
     }
   };
 
-  // Sync button label & meta with the theme applied by the inline <head> script
-  const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  applyTheme(initialTheme);
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      applyTheme(next, { persist: true, animate: true });
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next, { persist: true, animate: true });
     });
   }
 
-  // Respect OS theme changes only when the user has not explicitly picked a theme
-  const handleSystemThemeChange = (event) => {
-    if (!getStoredTheme()) {
-      applyTheme(event.matches ? 'dark' : 'light', { animate: true });
-    }
+  const onOsChange = (e) => {
+    if (!readSavedTheme()) setTheme(e.matches ? 'dark' : 'light', { animate: true });
   };
-  if (typeof colorSchemeQuery.addEventListener === 'function') {
-    colorSchemeQuery.addEventListener('change', handleSystemThemeChange);
-  } else if (typeof colorSchemeQuery.addListener === 'function') {
-    colorSchemeQuery.addListener(handleSystemThemeChange);
-  }
+  if (osDark.addEventListener) osDark.addEventListener('change', onOsChange);
+  else if (osDark.addListener) osDark.addListener(onOsChange);
 
   /* ------------------------------------------------------------------------
-     1. Dynamic Footer Year & Live Chennai IST Clock
+     2. Footer Year & Live Chennai IST Clock
      ------------------------------------------------------------------------ */
   const yearEl = document.getElementById('currentYear');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const clockEl = document.getElementById('chennaiClock');
-  if (clockEl) {
-    const updateClock = () => {
+  const clockEls = [document.getElementById('chennaiClock'), document.getElementById('curtainClock')].filter(Boolean);
+  if (clockEls.length) {
+    const tickClock = () => {
+      let text = 'IST';
       try {
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).format(new Date());
-        clockEl.textContent = `IST ${formatted}`;
-      } catch {
-        clockEl.textContent = 'IST';
-      }
+        text = `IST ${new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date())}`;
+      } catch {}
+      clockEls.forEach((el) => { el.textContent = text; });
     };
-    updateClock();
-    window.setInterval(updateClock, 30000);
+    tickClock();
+    window.setInterval(tickClock, 30000);
   }
 
   /* ------------------------------------------------------------------------
-     2. Sticky Header State & Scroll Progress Hairline
+     3. Sliding Navigation Indicator & Active Section Code
      ------------------------------------------------------------------------ */
-  const header = document.getElementById('siteHeader');
-  const progressBar = document.getElementById('scrollProgress');
-  const navLinks = Array.from(document.querySelectorAll('.site-nav__link'));
-  const setActiveLink = (id) => {
+  const nav = document.getElementById('siteNav');
+  const navIndicator = document.getElementById('navIndicator');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sectionCodeEl = document.getElementById('sectionCode');
+
+  const moveIndicator = (link) => {
+    if (!nav || !navIndicator || !link) return;
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    if (!navRect.width || !linkRect.width) return;
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.transform = `translateX(${linkRect.left - navRect.left - nav.clientLeft}px)`;
+  };
+
+  let activeId = 'home';
+  const setActiveNav = (id, code) => {
+    if (sectionCodeEl && code) sectionCodeEl.textContent = code;
+    if (id === 'education') return; // Keep nav pill cleanly resting on nearest primary link
+    activeId = id;
+    let target = null;
     navLinks.forEach((link) => {
-      const isMatch = link.dataset.nav === id;
-      link.classList.toggle('is-active', isMatch);
-      if (isMatch) {
+      const match = link.dataset.nav === id;
+      link.classList.toggle('is-active', match);
+      if (match) {
         link.setAttribute('aria-current', 'page');
+        target = link;
       } else {
         link.removeAttribute('aria-current');
       }
     });
-  };
-  let ticking = false;
-
-  const updateScrollUI = () => {
-    const scrollY = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle('is-scrolled', scrollY > 18);
-    }
-
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressBar) {
-      const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
-      progressBar.style.transform = `scaleX(${ratio})`;
-    }
-
-    if (docHeight > 0 && scrollY >= docHeight - 60) {
-      setActiveLink('contact');
-    } else if (scrollY < 40) {
-      setActiveLink('home');
-    }
-    ticking = false;
+    if (target) moveIndicator(target);
   };
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateScrollUI);
-      ticking = true;
-    }
-  }, { passive: true });
-  updateScrollUI();
-
-  /* ------------------------------------------------------------------------
-     3. Active Navigation Highlighting via IntersectionObserver
-     ------------------------------------------------------------------------ */
-  const observedSections = ['home', 'about', 'experience', 'projects', 'skills', 'contact']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && observedSections.length && navLinks.length) {
-    const navObserver = new IntersectionObserver((entries) => {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0 && scrollY >= docHeight - 60) {
-        setActiveLink('contact');
+  const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      const y = window.scrollY || 0;
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxY > 0 && y >= maxY - 80) {
+        setActiveNav('contact', '§06');
         return;
       }
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible[0]) {
-        setActiveLink(visible[0].target.id);
+      if (y < 40) {
+        setActiveNav('home', '§00');
+        return;
       }
-    }, {
-      rootMargin: '-28% 0px -52% 0px',
-      threshold: [0.1, 0.25, 0.5]
-    });
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (vis[0]) setActiveNav(vis[0].target.id, vis[0].target.dataset.code);
+    }, { rootMargin: '-25% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] });
 
-    observedSections.forEach((section) => navObserver.observe(section));
+    trackedSections.forEach((sec) => spy.observe(sec));
   }
 
+  window.addEventListener('resize', () => {
+    const current = navLinks.find((l) => l.dataset.nav === activeId);
+    if (current) moveIndicator(current);
+  });
+  window.addEventListener('load', () => {
+    const current = navLinks.find((l) => l.dataset.nav === activeId) || navLinks[0];
+    if (current) moveIndicator(current);
+  });
+  if (navLinks[0]) window.requestAnimationFrame(() => moveIndicator(navLinks[0]));
+
   /* ------------------------------------------------------------------------
-     4. Accessible Mobile Menu Drawer
+     4. Full-Screen Mobile Index Curtain
      ------------------------------------------------------------------------ */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mobileLinks = Array.from(document.querySelectorAll('.mobile-menu__link'));
+  const menuBtn = document.getElementById('menuToggle');
+  const menuLabel = document.getElementById('menuBtnLabel');
+  const curtain = document.getElementById('menuCurtain');
+  const curtainLinks = Array.from(document.querySelectorAll('.curtain-link'));
 
-  const setMenuState = (open) => {
-    if (!menuToggle || !mobileMenu) return;
-
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    mobileMenu.setAttribute('aria-hidden', String(!open));
+  const setMenu = (open) => {
+    if (!menuBtn || !curtain) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+    curtain.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('menu-open', open);
 
     if (open) {
-      mobileMenu.hidden = false;
+      curtain.hidden = false;
       window.requestAnimationFrame(() => {
-        mobileMenu.classList.add('is-open');
-        if (mobileLinks[0]) mobileLinks[0].focus();
+        curtain.classList.add('is-open');
+        if (curtainLinks[0]) curtainLinks[0].focus();
       });
     } else {
-      mobileMenu.classList.remove('is-open');
-      const delay = prefersReducedMotion ? 0 : 320;
+      curtain.classList.remove('is-open');
       window.setTimeout(() => {
-        if (!mobileMenu.classList.contains('is-open')) {
-          mobileMenu.hidden = true;
-        }
-      }, delay);
+        if (!curtain.classList.contains('is-open')) curtain.hidden = true;
+      }, reduced ? 0 : 460);
     }
   };
 
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      setMenuState(!isExpanded);
-    });
-
-    mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => setMenuState(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-        setMenuState(false);
-        menuToggle.focus();
+  if (menuBtn && curtain) {
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    curtainLinks.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuBtn.focus();
       }
     });
-
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 860 && menuToggle.getAttribute('aria-expanded') === 'true') {
-        setMenuState(false);
-      }
+      if (window.innerWidth > 900 && menuBtn.getAttribute('aria-expanded') === 'true') setMenu(false);
     });
   }
 
   /* ------------------------------------------------------------------------
-     5. Subtle Section Scroll Reveals
+     5. Staggered Scroll Reveals & Curtain Wipes
      ------------------------------------------------------------------------ */
-  const revealItems = Array.from(document.querySelectorAll('.reveal'));
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach((el) => el.classList.add('is-visible'));
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-in'));
   } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revObs = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          entry.target.classList.add('is-in');
+          obs.unobserve(entry.target);
         }
       });
-    }, {
-      rootMargin: '0px 0px -8% 0px',
-      threshold: 0.08
-    });
-
-    revealItems.forEach((el) => revealObserver.observe(el));
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach((el) => revObs.observe(el));
   }
 
   /* ------------------------------------------------------------------------
-     6. Hero Architectural Specimen — Subtle Pointer Parallax
+     6. Unified Scroll-Linked Motion (Progress, Ribbon, Timeline Spine, Depth)
      ------------------------------------------------------------------------ */
-  const specimen = document.getElementById('heroSpecimen');
-  const glyph = document.getElementById('specimenGlyph');
-  const layers = document.getElementById('specimenLayers');
+  const header = document.getElementById('siteHeader');
+  const progressBar = document.getElementById('scrollProgress');
+  const ribbonTrack = document.getElementById('ribbonTrack');
+  const expTimeline = document.getElementById('expTimeline');
+  const expSpineFill = document.getElementById('expSpineFill');
+  const parallaxItems = finePointer && !reduced ? Array.from(document.querySelectorAll('[data-parallax]')) : [];
 
-  if (specimen && glyph && layers && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-    specimen.addEventListener('pointermove', (event) => {
-      const rect = specimen.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
+  let scrollQueued = false;
+  const onScrollFrame = () => {
+    scrollQueued = false;
+    const y = window.scrollY || 0;
+    const vh = window.innerHeight || 1;
+    const maxY = document.documentElement.scrollHeight - vh;
 
-      glyph.style.transform = `translate(calc(-10% + ${x * -14}px), calc(-6% + ${y * -12}px))`;
-      layers.style.transform = `translate(${x * 10}px, ${y * 8}px)`;
+    if (header) header.classList.toggle('is-scrolled', y > 16);
+    if (progressBar) {
+      const ratio = maxY > 0 ? Math.min(Math.max(y / maxY, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (maxY > 0 && y >= maxY - 80) setActiveNav('contact', '§06');
+
+    if (!reduced) {
+      // Scroll-linked horizontal discipline ribbon
+      if (ribbonTrack) {
+        const rect = ribbonTrack.parentElement.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const p = (vh - rect.top) / (vh + rect.height);
+          ribbonTrack.style.transform = `translate3d(${(p - 0.5) * -140}px, 0, 0)`;
+        }
+      }
+
+      // Vertical Experience timeline spine progress
+      if (expTimeline && expSpineFill) {
+        const r = expTimeline.getBoundingClientRect();
+        const prog = Math.min(Math.max((vh * 0.65 - r.top) / Math.max(r.height, 1), 0), 1);
+        expSpineFill.style.transform = `scaleY(${prog})`;
+      }
+
+      // Restrained preview depth shift (±14px inside cropped stage)
+      parallaxItems.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) {
+          const centerDelta = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+          el.style.transform = `translate3d(0, ${centerDelta * -22}px, 0)`;
+        }
+      });
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      window.requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
+  onScrollFrame();
+
+  /* ------------------------------------------------------------------------
+     7. Hero Kinetic 5-Slice Monogram (rAF lerp that sleeps when settled)
+     ------------------------------------------------------------------------ */
+  const plate = document.getElementById('monogramPlate');
+  const slices = Array.from(document.querySelectorAll('#monogramSlices .slice'));
+  const datum = document.getElementById('monogramDatum');
+
+  if (plate && slices.length && finePointer && !reduced) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, rafId = null;
+
+    const step = () => {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      slices.forEach((s) => {
+        const d = parseFloat(s.dataset.depth || '1');
+        s.style.transform = `translate3d(${cx * 5 * d}px, ${cy * 14 * d}px, 0)`;
+      });
+      if (datum) datum.style.transform = `translateY(${cy * 36}px)`;
+
+      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const wake = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(step);
+    };
+
+    plate.addEventListener('pointermove', (e) => {
+      const r = plate.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      wake();
     });
 
-    specimen.addEventListener('pointerleave', () => {
-      glyph.style.transform = 'translate(-10%, -6%)';
-      layers.style.transform = 'translate(0px, 0px)';
+    plate.addEventListener('pointerleave', () => {
+      tx = 0; ty = 0;
+      wake();
     });
   }
 
   /* ------------------------------------------------------------------------
-     7. Project 01 Interactive Preview — Social Feed (Twitter Clone)
+     8. Subtle Magnetic CTA Buttons (fine pointers only)
      ------------------------------------------------------------------------ */
-  const socialTabButtons = Array.from(document.querySelectorAll('[data-social-tab]'));
+  if (finePointer && !reduced) {
+    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width * 0.5) * 0.18;
+        const y = (e.clientY - r.top - r.height * 0.5) * 0.24;
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Project 01 Preview — Twitter Clone Feed / Auth
+     ------------------------------------------------------------------------ */
+  const socialTabs = Array.from(document.querySelectorAll('[data-social-tab]'));
   const socialPanels = Array.from(document.querySelectorAll('[data-social-panel]'));
   const socialComposer = document.getElementById('socialComposer');
   const socialInput = document.getElementById('socialInput');
   const socialFeed = document.getElementById('socialFeed');
 
-  const switchSocialTab = (target) => {
-    socialPanels.forEach((panel) => {
-      panel.hidden = panel.dataset.socialPanel !== target;
-    });
-    document.querySelectorAll('.mockup__tab[data-social-tab]').forEach((btn) => {
-      const active = btn.dataset.socialTab === target;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
+  const switchSocial = (target) => {
+    socialPanels.forEach((p) => { p.hidden = p.dataset.socialPanel !== target; });
+    document.querySelectorAll('.ui-tab[data-social-tab]').forEach((b) => {
+      const active = b.dataset.socialTab === target;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
     });
   };
+  socialTabs.forEach((b) => b.addEventListener('click', () => switchSocial(b.dataset.socialTab)));
 
-  socialTabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => switchSocialTab(btn.dataset.socialTab));
-  });
+  const wireTweet = (el) => {
+    const like = el.querySelector('[data-like-btn]');
+    const likeLbl = el.querySelector('[data-like-label]');
+    const follow = el.querySelector('[data-follow-btn]');
+    const replyBtn = el.querySelector('[data-reply-btn]');
+    const replyBox = el.querySelector('.tweet__reply');
 
-  const bindSocialPostEvents = (post) => {
-    const likeBtn = post.querySelector('[data-like-btn]');
-    const likeLabel = post.querySelector('[data-like-label]');
-    const followBtn = post.querySelector('[data-follow-btn]');
-    const replyToggle = post.querySelector('[data-comment-toggle]');
-    const replyBox = post.querySelector('.social-reply-box');
-
-    if (likeBtn && likeLabel) {
-      likeBtn.addEventListener('click', () => {
-        const liked = likeBtn.getAttribute('aria-pressed') === 'true';
-        likeBtn.setAttribute('aria-pressed', String(!liked));
-        likeBtn.classList.toggle('is-active', !liked);
-        likeLabel.textContent = !liked ? 'Liked' : 'Like';
+    if (like && likeLbl) {
+      like.addEventListener('click', () => {
+        const on = like.getAttribute('aria-pressed') === 'true';
+        like.setAttribute('aria-pressed', String(!on));
+        like.classList.toggle('is-active', !on);
+        likeLbl.textContent = !on ? 'Liked' : 'Like';
       });
     }
-
-    if (followBtn) {
-      followBtn.addEventListener('click', () => {
-        const following = followBtn.getAttribute('aria-pressed') === 'true';
-        followBtn.setAttribute('aria-pressed', String(!following));
-        followBtn.classList.toggle('is-following', !following);
-        followBtn.textContent = !following ? 'Following' : 'Follow';
+    if (follow) {
+      follow.addEventListener('click', () => {
+        const on = follow.getAttribute('aria-pressed') === 'true';
+        follow.setAttribute('aria-pressed', String(!on));
+        follow.classList.toggle('is-following', !on);
+        follow.textContent = !on ? 'Following' : 'Follow';
       });
     }
-
-    if (replyToggle && replyBox) {
-      replyToggle.addEventListener('click', () => {
-        const open = replyToggle.getAttribute('aria-expanded') === 'true';
-        replyToggle.setAttribute('aria-expanded', String(!open));
-        replyBox.hidden = open;
+    if (replyBtn && replyBox) {
+      replyBtn.addEventListener('click', () => {
+        const on = replyBtn.getAttribute('aria-expanded') === 'true';
+        replyBtn.setAttribute('aria-expanded', String(!on));
+        replyBox.hidden = on;
       });
     }
   };
 
-  if (socialFeed) {
-    socialFeed.querySelectorAll('.social-post').forEach(bindSocialPostEvents);
-  }
+  if (socialFeed) socialFeed.querySelectorAll('.tweet').forEach(wireTweet);
 
   if (socialComposer && socialInput && socialFeed) {
-    socialComposer.addEventListener('submit', (event) => {
-      event.preventDefault();
+    socialComposer.addEventListener('submit', (e) => {
+      e.preventDefault();
       const text = socialInput.value.trim();
       if (!text) return;
 
-      const article = document.createElement('article');
-      article.className = 'social-post';
-
-      const head = document.createElement('div');
-      head.className = 'social-post__head';
-
-      const author = document.createElement('div');
-      author.className = 'social-post__author';
-
-      const avatar = document.createElement('span');
-      avatar.className = 'social-avatar';
-      avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = 'MG';
-
-      const meta = document.createElement('div');
-      const strong = document.createElement('strong');
-      strong.textContent = 'Preview Post';
-      const handle = document.createElement('span');
-      handle.textContent = 'just now · local state';
-      meta.append(strong, handle);
-      author.append(avatar, meta);
-      head.append(author);
-
-      const body = document.createElement('p');
-      body.className = 'social-post__text';
-      body.textContent = text;
-
-      const actions = document.createElement('div');
-      actions.className = 'social-post__actions';
-      actions.innerHTML = `
-        <button class="social-action" type="button" data-like-btn aria-pressed="false">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 13.5S2.5 10.2 2.5 5.9A3 3 0 0 1 8 4.2a3 3 0 0 1 5.5 1.7c0 4.3-5.5 7.6-5.5 7.6Z" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
-          <span data-like-label>Like</span>
-        </button>
+      const card = document.createElement('article');
+      card.className = 'tweet';
+      card.innerHTML = `
+        <div class="tweet__head">
+          <div class="tweet__who">
+            <span class="avatar avatar--cobalt" aria-hidden="true">MG</span>
+            <div><strong>Preview Post</strong><span>just now · local state</span></div>
+          </div>
+        </div>
+        <p class="tweet__copy"></p>
+        <div class="tweet__actions">
+          <button class="act-btn" type="button" data-like-btn aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 13.4S2.5 10.1 2.5 5.9A3 3 0 0 1 8 4.2a3 3 0 0 1 5.5 1.7c0 4.2-5.5 7.5-5.5 7.5Z" stroke="currentColor" stroke-width="1.45"/>
+            </svg>
+            <span data-like-label>Like</span>
+          </button>
+        </div>
       `;
-
-      article.append(head, body, actions);
-      bindSocialPostEvents(article);
-      socialFeed.prepend(article);
-
-      while (socialFeed.children.length > 4) {
-        socialFeed.lastElementChild.remove();
-      }
+      card.querySelector('.tweet__copy').textContent = text;
+      wireTweet(card);
+      socialFeed.prepend(card);
+      while (socialFeed.children.length > 4) socialFeed.lastElementChild.remove();
       socialInput.value = '';
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. Project 02 Interactive Preview — React To-Do List Demo
+     10. Project 02 Preview — React To-Do List with Filters & Inline Edit
      ------------------------------------------------------------------------ */
   const todoForm = document.getElementById('todoForm');
   const todoInput = document.getElementById('todoInput');
   const todoList = document.getElementById('todoList');
   const todoSummary = document.getElementById('todoSummary');
   const todoClearBtn = document.getElementById('todoClearBtn');
+  const filterBtns = Array.from(document.querySelectorAll('[data-todo-filter]'));
 
-  let todoNextId = 4;
-  let editingId = null;
-  let todos = [
-    { id: 1, text: 'Sketch responsive grid layout', done: true },
-    { id: 2, text: 'Build add, edit, and delete task state', done: false },
-    { id: 3, text: 'Test mobile keyboard accessibility', done: false }
+  let nextId = 4;
+  let editId = null;
+  let filter = 'all';
+  let tasks = [
+    { id: 1, text: 'Design typographic grid system', done: true },
+    { id: 2, text: 'Implement add, edit, and delete state', done: false },
+    { id: 3, text: 'Test keyboard navigation flow', done: false }
   ];
 
-  const renderTodos = () => {
+  const renderTasks = () => {
     if (!todoList || !todoSummary) return;
-
-    const openCount = todos.filter((t) => !t.done).length;
+    const openCount = tasks.filter((t) => !t.done).length;
     todoSummary.textContent = `${openCount} open`;
 
+    const shown = tasks.filter((t) => (
+      filter === 'active' ? !t.done : filter === 'done' ? t.done : true
+    ));
     todoList.innerHTML = '';
 
-    if (!todos.length) {
-      const empty = document.createElement('li');
-      empty.className = 'todo-empty';
-      empty.textContent = 'All clear — add a task above to test again.';
-      todoList.append(empty);
+    if (!shown.length) {
+      const li = document.createElement('li');
+      li.className = 'todo-empty';
+      li.textContent = filter === 'all' ? 'All clear — add a task above.' : `No ${filter} tasks right now.`;
+      todoList.append(li);
       return;
     }
 
-    todos.forEach((task) => {
+    shown.forEach((task) => {
       const li = document.createElement('li');
-      li.className = `todo-item${task.done ? ' is-done' : ''}`;
+      li.className = `todo-row${task.done ? ' is-done' : ''}`;
 
       const main = document.createElement('div');
-      main.className = 'todo-item__main';
+      main.className = 'todo-row__main';
 
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.className = 'todo-check';
-      checkbox.checked = task.done;
-      checkbox.setAttribute('aria-label', `Mark "${task.text}" as ${task.done ? 'incomplete' : 'complete'}`);
-      checkbox.addEventListener('change', () => {
-        task.done = checkbox.checked;
-        renderTodos();
-      });
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'todo-check';
+      cb.checked = task.done;
+      cb.setAttribute('aria-label', `Mark "${task.text}" as ${task.done ? 'incomplete' : 'complete'}`);
+      cb.addEventListener('change', () => { task.done = cb.checked; renderTasks(); });
+      main.append(cb);
 
-      main.append(checkbox);
+      const actions = document.createElement('div');
+      actions.className = 'todo-actions';
 
-      if (editingId === task.id) {
-        const editInput = document.createElement('input');
-        editInput.type = 'text';
-        editInput.className = 'todo-edit-input';
-        editInput.value = task.text;
-        editInput.maxLength = 72;
-        editInput.setAttribute('aria-label', 'Edit task name');
+      if (editId === task.id) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'todo-edit';
+        input.value = task.text;
+        input.maxLength = 72;
+        input.setAttribute('aria-label', 'Edit task');
 
-        const commitEdit = () => {
-          const updated = editInput.value.trim();
-          if (updated) task.text = updated;
-          editingId = null;
-          renderTodos();
+        const save = () => {
+          const val = input.value.trim();
+          if (val) task.text = val;
+          editId = null;
+          renderTasks();
         };
-
-        editInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            commitEdit();
-          } else if (e.key === 'Escape') {
-            editingId = null;
-            renderTodos();
-          }
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); save(); }
+          if (e.key === 'Escape') { editId = null; renderTasks(); }
         });
-
-        main.append(editInput);
-
-        const actions = document.createElement('div');
-        actions.className = 'todo-item__actions';
+        main.append(input);
 
         const saveBtn = document.createElement('button');
         saveBtn.type = 'button';
-        saveBtn.className = 'todo-btn';
+        saveBtn.className = 'mini-btn';
         saveBtn.textContent = 'Save';
-        saveBtn.addEventListener('click', commitEdit);
-
+        saveBtn.addEventListener('click', save);
         actions.append(saveBtn);
+
         li.append(main, actions);
         todoList.append(li);
-        window.requestAnimationFrame(() => editInput.focus());
+        window.requestAnimationFrame(() => input.focus());
         return;
       }
 
-      const span = document.createElement('span');
-      span.className = 'todo-text';
-      span.textContent = task.text;
-      main.append(span);
-
-      const actions = document.createElement('div');
-      actions.className = 'todo-item__actions';
+      const txt = document.createElement('span');
+      txt.className = 'todo-text';
+      txt.textContent = task.text;
+      main.append(txt);
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
-      editBtn.className = 'todo-btn';
+      editBtn.className = 'mini-btn';
       editBtn.textContent = 'Edit';
-      editBtn.addEventListener('click', () => {
-        editingId = task.id;
-        renderTodos();
-      });
+      editBtn.addEventListener('click', () => { editId = task.id; renderTasks(); });
 
-      const deleteBtn = document.createElement('button');
-      deleteBtn.type = 'button';
-      deleteBtn.className = 'todo-btn todo-btn--delete';
-      deleteBtn.textContent = 'Delete';
-      deleteBtn.addEventListener('click', () => {
-        todos = todos.filter((item) => item.id !== task.id);
-        renderTodos();
-      });
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'mini-btn mini-btn--del';
+      delBtn.textContent = 'Del';
+      delBtn.addEventListener('click', () => { tasks = tasks.filter((x) => x.id !== task.id); renderTasks(); });
 
-      actions.append(editBtn, deleteBtn);
+      actions.append(editBtn, delBtn);
       li.append(main, actions);
       todoList.append(li);
     });
   };
 
-  if (todoForm && todoInput && todoList) {
-    renderTodos();
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.todoFilter;
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderTasks();
+    });
+  });
 
-    todoForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const value = todoInput.value.trim();
-      if (!value) return;
-      todos.unshift({ id: todoNextId++, text: value, done: false });
+  if (todoForm && todoInput && todoList) {
+    renderTasks();
+    todoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = todoInput.value.trim();
+      if (!val) return;
+      tasks.unshift({ id: nextId++, text: val, done: false });
       todoInput.value = '';
-      renderTodos();
+      renderTasks();
     });
   }
-
   if (todoClearBtn) {
     todoClearBtn.addEventListener('click', () => {
-      todos = todos.filter((task) => !task.done);
-      renderTodos();
+      tasks = tasks.filter((t) => !t.done);
+      renderTasks();
     });
   }
 
   /* ------------------------------------------------------------------------
-     9. Project 03 Interactive Preview — MongoDB CRUD Console
+     11. Project 03 Preview — MongoDB CRUD Simulated Workbench
      ------------------------------------------------------------------------ */
-  const mongoTabs = Array.from(document.querySelectorAll('[data-crud-op]'));
-  const mongoCommand = document.getElementById('mongoCommand');
-  const mongoOutput = document.getElementById('mongoOutput');
+  const mongoOps = Array.from(document.querySelectorAll('[data-crud-op]'));
+  const mongoCmd = document.getElementById('mongoCommand');
+  const mongoOut = document.getElementById('mongoOutput');
   const mongoStatus = document.getElementById('mongoStatus');
-  const mongoFootNote = document.getElementById('mongoFootNote');
-  const mongoRunBtn = document.getElementById('mongoRunBtn');
-  const mongoResetBtn = document.getElementById('mongoResetBtn');
+  const mongoNote = document.getElementById('mongoFootNote');
+  const mongoRun = document.getElementById('mongoRunBtn');
+  const mongoReset = document.getElementById('mongoResetBtn');
 
-  const initialDocs = () => ([
+  const seedDocs = () => ([
     { _id: 'rec_01', title: 'Portfolio Layout', stack: 'HTML / CSS / JS', status: 'active' },
     { _id: 'rec_02', title: 'Task Tracker', stack: 'React.js', status: 'active' }
   ]);
+  let docs = seedDocs();
+  let op = 'read';
+  let seq = 3;
 
-  let dbDocs = initialDocs();
-  let currentOp = 'read';
-  let insertCounter = 3;
-
-  const commands = {
+  const queries = {
     read: 'db.records.find({ status: "active" })',
     create: 'db.records.insertOne({ title: "REST Service", status: "active" })',
     update: 'db.records.updateOne({ _id: "rec_02" }, { $set: { status: "reviewed" } })',
     delete: 'db.records.deleteOne({ _id: "rec_01" })'
   };
 
-  const highlightJson = (obj) => {
-    const raw = JSON.stringify(obj, null, 2)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-
-    return raw.replace(
-      /("(?:\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b)/g,
-      (match) => {
-        if (/^"/.test(match)) {
-          return /:$/.test(match)
-            ? `<span class="json-key">${match}</span>`
-            : `<span class="json-str">${match}</span>`;
-        }
-        return `<span class="json-bool">${match}</span>`;
-      }
-    );
-  };
-
-  const renderMongoPreview = (payload, statusText, noteText) => {
-    if (!mongoOutput) return;
-    mongoOutput.innerHTML = highlightJson(payload);
-    if (mongoStatus) mongoStatus.textContent = statusText;
-    if (mongoFootNote) mongoFootNote.textContent = noteText;
-  };
-
-  const selectMongoTab = (op) => {
-    currentOp = op;
-    mongoTabs.forEach((tab) => {
-      const active = tab.dataset.crudOp === op;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
+  const formatJson = (obj) => JSON.stringify(obj, null, 2)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/("(?:\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b)/g, (m) => {
+      if (/^"/.test(m)) return /:$/.test(m) ? `<span class="j-key">${m}</span>` : `<span class="j-str">${m}</span>`;
+      return `<span class="j-bool">${m}</span>`;
     });
-    if (mongoCommand) mongoCommand.textContent = commands[op];
-    renderMongoPreview(
-      op === 'read' ? dbDocs : { ready: true, operation: op.toUpperCase(), collectionCount: dbDocs.length },
+
+  const paintMongo = (data, status, note) => {
+    if (!mongoOut) return;
+    mongoOut.innerHTML = formatJson(data);
+    if (mongoStatus) mongoStatus.textContent = status;
+    if (mongoNote) mongoNote.textContent = note;
+  };
+
+  const pickOp = (next) => {
+    op = next;
+    mongoOps.forEach((b) => {
+      const on = b.dataset.crudOp === next;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (mongoCmd) mongoCmd.textContent = queries[next];
+    paintMongo(
+      next === 'read' ? docs : { ready: true, operation: next.toUpperCase(), recordsInStore: docs.length },
       'READY',
-      'Click Run to execute simulated operation'
+      'Click Execute to run simulated query'
     );
   };
 
-  const runMongoOperation = () => {
-    if (currentOp === 'read') {
-      const activeDocs = dbDocs.filter((d) => d.status === 'active');
-      renderMongoPreview(activeDocs, `200 OK · ${activeDocs.length} docs`, 'Filtered by status: "active" on local demo store');
-      return;
-    }
-
-    if (currentOp === 'create') {
-      const id = `rec_0${insertCounter++}`;
-      const doc = { _id: id, title: 'REST Service', stack: 'Node.js / Express', status: 'active' };
-      dbDocs.push(doc);
-      renderMongoPreview({ acknowledged: true, insertedId: id, total: dbDocs.length }, '201 CREATED', `Inserted ${id} into simulated collection`);
-      return;
-    }
-
-    if (currentOp === 'update') {
-      const target = dbDocs.find((d) => d._id === 'rec_02');
-      if (target) {
-        target.status = target.status === 'reviewed' ? 'active' : 'reviewed';
-        renderMongoPreview(
-          { acknowledged: true, matchedCount: 1, modifiedCount: 1, document: target },
-          '200 UPDATED',
-          `Updated rec_02 status to "${target.status}"`
-        );
-      } else {
-        renderMongoPreview(
-          { acknowledged: true, matchedCount: 0, modifiedCount: 0 },
-          '404 NOT FOUND',
-          'Record rec_02 not found — click Reset to restore'
-        );
-      }
-      return;
-    }
-
-    if (currentOp === 'delete') {
-      const index = dbDocs.findIndex((d) => d._id === 'rec_01');
-      if (index !== -1) {
-        dbDocs.splice(index, 1);
-        renderMongoPreview(
-          { acknowledged: true, deletedCount: 1, remaining: dbDocs.length },
-          '200 DELETED',
-          'Removed rec_01 from simulated collection'
-        );
-      } else {
-        renderMongoPreview(
-          { acknowledged: true, deletedCount: 0, remaining: dbDocs.length },
-          'NO CHANGE',
-          'rec_01 already removed — click Reset to restore'
-        );
-      }
-    }
-  };
-
-  if (mongoTabs.length && mongoOutput) {
-    mongoTabs.forEach((tab) => {
-      tab.addEventListener('click', () => selectMongoTab(tab.dataset.crudOp));
-    });
-    if (mongoRunBtn) mongoRunBtn.addEventListener('click', runMongoOperation);
-    if (mongoResetBtn) {
-      mongoResetBtn.addEventListener('click', () => {
-        dbDocs = initialDocs();
-        insertCounter = 3;
-        selectMongoTab('read');
-        renderMongoPreview(dbDocs, '200 OK', 'Simulated collection reset to initial documents');
+  if (mongoOps.length && mongoOut) {
+    mongoOps.forEach((b) => b.addEventListener('click', () => pickOp(b.dataset.crudOp)));
+    if (mongoRun) {
+      mongoRun.addEventListener('click', () => {
+        if (op === 'read') {
+          const act = docs.filter((d) => d.status === 'active');
+          paintMongo(act, `200 OK · ${act.length} docs`, 'Filtered by status: "active" on simulated store');
+        } else if (op === 'create') {
+          const id = `rec_0${seq++}`;
+          docs.push({ _id: id, title: 'REST Service', stack: 'Node.js / Express', status: 'active' });
+          paintMongo({ acknowledged: true, insertedId: id, total: docs.length }, '201 CREATED', `Inserted ${id} into local collection`);
+        } else if (op === 'update') {
+          const target = docs.find((d) => d._id === 'rec_02');
+          if (target) {
+            target.status = target.status === 'reviewed' ? 'active' : 'reviewed';
+            paintMongo({ acknowledged: true, matchedCount: 1, modifiedCount: 1, doc: target }, '200 UPDATED', `Toggled rec_02 status → "${target.status}"`);
+          } else {
+            paintMongo({ acknowledged: true, matchedCount: 0, modifiedCount: 0 }, '404 MISS', 'rec_02 removed — reset store to restore');
+          }
+        } else if (op === 'delete') {
+          const i = docs.findIndex((d) => d._id === 'rec_01');
+          if (i !== -1) {
+            docs.splice(i, 1);
+            paintMongo({ acknowledged: true, deletedCount: 1, remaining: docs.length }, '200 DELETED', 'Removed rec_01 from local collection');
+          } else {
+            paintMongo({ acknowledged: true, deletedCount: 0, remaining: docs.length }, 'NO CHANGE', 'rec_01 already deleted — reset store to restore');
+          }
+        }
       });
     }
-    renderMongoPreview(dbDocs, '200 OK', 'Showing local simulated document state');
+    if (mongoReset) {
+      mongoReset.addEventListener('click', () => {
+        docs = seedDocs(); seq = 3; pickOp('read');
+        paintMongo(docs, `200 OK · ${docs.length} docs`, 'Simulated collection restored');
+      });
+    }
+    paintMongo(docs, `200 OK · ${docs.length} docs`, 'Showing local simulated document store');
   }
 
   /* ------------------------------------------------------------------------
-     10. Copy Email Button with Clipboard API + Fallback
+     12. Copy Email Button (Clipboard API + fallback + live announcement)
      ------------------------------------------------------------------------ */
   const copyBtn = document.getElementById('copyEmailBtn');
-  const copyLabel = document.getElementById('copyEmailLabel');
-  const copyStatus = document.getElementById('copyStatus');
-  let copyTimeoutId = null;
+  const copyLbl = document.getElementById('copyEmailLabel');
+  const copyLive = document.getElementById('copyStatus');
+  let copyTimer = null;
 
-  const fallbackCopy = (text) => {
-    const temp = document.createElement('textarea');
-    temp.value = text;
-    temp.setAttribute('readonly', '');
-    temp.style.position = 'fixed';
-    temp.style.opacity = '0';
-    document.body.append(temp);
-    temp.select();
+  const legacyCopy = (txt) => {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.append(ta);
+    ta.select();
     let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch {
-      ok = false;
-    }
-    temp.remove();
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
     return ok;
   };
 
-  if (copyBtn && copyLabel) {
+  if (copyBtn && copyLbl) {
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.dataset.email || '';
-      let copied = false;
-
+      let ok = false;
       if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(email);
-          copied = true;
-        } catch {
-          copied = fallbackCopy(email);
-        }
+        try { await navigator.clipboard.writeText(email); ok = true; } catch { ok = legacyCopy(email); }
       } else {
-        copied = fallbackCopy(email);
+        ok = legacyCopy(email);
       }
 
-      if (copied) {
-        copyBtn.classList.add('is-copied');
-        copyLabel.textContent = 'Email Copied';
-        if (copyStatus) copyStatus.textContent = `${email} copied to clipboard.`;
-      } else {
-        copyLabel.textContent = 'Select email above';
-        if (copyStatus) copyStatus.textContent = 'Could not copy automatically. Please copy the displayed email address.';
-      }
+      copyBtn.classList.toggle('is-copied', ok);
+      copyLbl.textContent = ok ? 'Email Copied' : 'Copy manually';
+      if (copyLive) copyLive.textContent = ok ? `${email} copied to clipboard.` : 'Unable to copy automatically.';
 
-      window.clearTimeout(copyTimeoutId);
-      copyTimeoutId = window.setTimeout(() => {
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
         copyBtn.classList.remove('is-copied');
-        copyLabel.textContent = 'Copy Email';
-        if (copyStatus) copyStatus.textContent = '';
-      }, 2600);
+        copyLbl.textContent = 'Copy Email';
+        if (copyLive) copyLive.textContent = '';
+      }, 2500);
     });
   }
 })();
