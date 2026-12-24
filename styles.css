@@ -15,6 +15,7 @@
   --muted: #66655E;          /* Slightly deepened from #77766F for WCAG AA contrast on #F5F3EE */
   --muted-light: #77766F;
   --accent: #5267E8;
+  --accent-text: #3E52D1;    /* Higher-contrast cobalt for small text on ivory (5.7:1+) */
   --accent-hover: #3F53D4;
   --accent-soft: rgba(82, 103, 232, 0.12);
 
@@ -70,8 +71,12 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* Quiet uncoated cotton paper texture (pure subtle CSS data URI, zero gradients) */
@@ -738,7 +743,7 @@ ul, ol {
 
 .specimen {
   width: 100%;
-  max-width: 410px;
+  max-width: 376px;
 }
 
 .specimen__frame {
@@ -784,12 +789,12 @@ ul, ol {
 }
 
 .specimen__accent-tag {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .specimen__canvas {
   position: relative;
-  aspect-ratio: 4 / 4.45;
+  aspect-ratio: 4 / 4.05;
   background: var(--bg);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -905,7 +910,7 @@ ul, ol {
 }
 
 .specimen__layer-idx {
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1125,7 +1130,7 @@ ul, ol {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 0.65rem;
 }
 
@@ -1183,7 +1188,7 @@ ul, ol {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.11em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .timeline__status-dot {
@@ -1313,8 +1318,12 @@ ul, ol {
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
+}
+
+.project-spread__info--dark .project-num {
+  color: #8DA0FF;
 }
 
 .project-category {
@@ -1787,7 +1796,7 @@ ul, ol {
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 0.35rem;
 }
 
@@ -1835,7 +1844,7 @@ ul, ol {
 .todo-summary {
   font-size: 0.67rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1888,6 +1897,8 @@ ul, ol {
 .todo-list {
   flex: 1;
   border-top: 1px solid var(--line);
+  max-height: 240px;
+  overflow-y: auto;
 }
 
 .todo-item {
@@ -2224,7 +2235,7 @@ ul, ol {
     border-bottom-color: var(--ink);
   }
   .skills-ledger .skill-row:hover .skill-row__num {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .skills-ledger .skill-row:hover .skill-row__cat {
     transform: translateX(4px);
@@ -2383,7 +2394,7 @@ ul, ol {
 
 .contact__email-display:hover svg {
   transform: translate(3px, -3px);
-  color: var(--accent);
+  color: #8DA0FF;
 }
 
 .contact__buttons {
@@ -2674,6 +2685,12 @@ ul, ol {
   .site-footer__right {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .mockup__dots {
+    display: none;
   }
 }
 

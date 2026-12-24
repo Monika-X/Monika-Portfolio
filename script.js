@@ -41,6 +41,18 @@
      ------------------------------------------------------------------------ */
   const header = document.getElementById('siteHeader');
   const progressBar = document.getElementById('scrollProgress');
+  const navLinks = Array.from(document.querySelectorAll('.site-nav__link'));
+  const setActiveLink = (id) => {
+    navLinks.forEach((link) => {
+      const isMatch = link.dataset.nav === id;
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
   let ticking = false;
 
   const updateScrollUI = () => {
@@ -49,10 +61,16 @@
       header.classList.toggle('is-scrolled', scrollY > 18);
     }
 
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
       progressBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    if (docHeight > 0 && scrollY >= docHeight - 60) {
+      setActiveLink('contact');
+    } else if (scrollY < 40) {
+      setActiveLink('home');
     }
     ticking = false;
   };
@@ -68,25 +86,18 @@
   /* ------------------------------------------------------------------------
      3. Active Navigation Highlighting via IntersectionObserver
      ------------------------------------------------------------------------ */
-  const navLinks = Array.from(document.querySelectorAll('.site-nav__link'));
   const observedSections = ['home', 'about', 'experience', 'projects', 'skills', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && observedSections.length && navLinks.length) {
-    const setActiveLink = (id) => {
-      navLinks.forEach((link) => {
-        const isMatch = link.dataset.nav === id;
-        link.classList.toggle('is-active', isMatch);
-        if (isMatch) {
-          link.setAttribute('aria-current', 'page');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    };
-
     const navObserver = new IntersectionObserver((entries) => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0 && scrollY >= docHeight - 60) {
+        setActiveLink('contact');
+        return;
+      }
       const visible = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -120,6 +131,7 @@
       mobileMenu.hidden = false;
       window.requestAnimationFrame(() => {
         mobileMenu.classList.add('is-open');
+        if (mobileLinks[0]) mobileLinks[0].focus();
       });
     } else {
       mobileMenu.classList.remove('is-open');
@@ -536,7 +548,7 @@
   const runMongoOperation = () => {
     if (currentOp === 'read') {
       const activeDocs = dbDocs.filter((d) => d.status === 'active');
-      renderMongoPreview(activeDocs, `200 OK · ${activeDocs.length} docs`, 'Read query executed on local demo store');
+      renderMongoPreview(activeDocs, `200 OK · ${activeDocs.length} docs`, 'Filtered by status: "active" on local demo store');
       return;
     }
 
