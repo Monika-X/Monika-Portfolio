@@ -38,7 +38,7 @@
 
     root.setAttribute('data-theme', theme);
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#141615' : '#F5F3EE');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#171917' : '#F5F3EE');
     }
 
     if (themeToggle) {

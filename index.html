@@ -15,7 +15,7 @@
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#141615' : '#F5F3EE');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#171917' : '#F5F3EE');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }

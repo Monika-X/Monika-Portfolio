@@ -69,59 +69,61 @@
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark Theme — Intentional Deep Charcoal Architectural Edition */
+/* Dark Theme — Refined Warm Charcoal Editorial Edition */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #141615;
-  --bg-subtle: #191C1A;
-  --bg-stone: #1A1D1B;
-  --bg-slate: #191C23;
-  --surface: #1D201E;
-  --chrome-bg: #232725;
-  --input-elevated: #141615;
-  --ink: #F4F2EC;
-  --ink-soft: #D3D1C9;
-  --muted: #A5A59D;
-  --muted-light: #A5A59D;
-  --accent: #8B9AFF;
-  --accent-text: #9BA8FF;
-  --accent-hover: #A2AFFF;
-  --accent-soft: rgba(139, 154, 255, 0.16);
-  --on-accent: #141615;
-  --danger: #FF8A80;
+  --bg: #171917;
+  --bg-subtle: #1E211F;
+  --bg-stone: #252925;
+  --bg-slate: #23272B;
+  --surface: #252925;
+  --chrome-bg: #2B302B;
+  --input-elevated: #2B302B;
+  --ink: #F0EFE8;
+  --ink-soft: #D2D4CC;
+  --muted: #A5AAA1;
+  --muted-light: #A5AAA1;
+  --muted-tertiary: #858B83;
+  --accent: #8998FF;
+  --accent-text: #95A3FF;
+  --accent-hover: #9AA7FF;
+  --accent-soft: rgba(137, 152, 255, 0.16);
+  --on-accent: #171917;
+  --danger: #F28B82;
 
-  --header-bg: rgba(20, 22, 21, 0.88);
-  --header-bg-scrolled: rgba(20, 22, 21, 0.96);
-  --hover-tint: rgba(244, 242, 236, 0.06);
-  --grain-opacity: 0.028;
+  --header-bg: rgba(23, 25, 23, 0.88);
+  --header-bg-scrolled: rgba(30, 33, 31, 0.96);
+  --hover-tint: rgba(240, 239, 232, 0.06);
+  --grain-opacity: 0.024;
 
-  --specimen-grid: rgba(244, 242, 236, 0.075);
-  --specimen-orbit: rgba(139, 154, 255, 0.38);
-  --specimen-axis: rgba(244, 242, 236, 0.13);
-  --swatch-border: rgba(244, 242, 236, 0.25);
-  --dot-muted: rgba(244, 242, 236, 0.24);
+  --specimen-grid: rgba(240, 239, 232, 0.08);
+  --specimen-orbit: rgba(137, 152, 255, 0.36);
+  --specimen-axis: rgba(240, 239, 232, 0.14);
+  --swatch-border: rgba(240, 239, 232, 0.24);
+  --dot-muted: rgba(240, 239, 232, 0.22);
 
-  /* Layered deeper recesses for Project 03 Plate & Contact Closing Band */
-  --dark: #0D0F0E;
-  --dark-surface: #151817;
-  --dark-elevated: #1C201E;
-  --dark-visual: #131615;
-  --dark-ink: #F4F2EC;
-  --dark-soft: #CECCC4;
-  --dark-muted: #A5A59D;
-  --dark-accent: #8B9AFF;
-  --dark-line: rgba(244, 242, 236, 0.13);
-  --dark-line-strong: rgba(244, 242, 236, 0.26);
-  --dark-border: rgba(244, 242, 236, 0.14);
+  /* Integrated warm charcoal layers for Project 03 Plate & Contact Closing Band */
+  --dark: #171917;
+  --dark-surface: #1E211F;
+  --dark-elevated: #2B302B;
+  --dark-visual: #171917;
+  --dark-ink: #F0EFE8;
+  --dark-soft: #CFD2C9;
+  --dark-muted: #A5AAA1;
+  --dark-accent: #8998FF;
+  --dark-line: rgba(240, 239, 232, 0.12);
+  --dark-line-strong: rgba(240, 239, 232, 0.22);
+  --dark-border: rgba(240, 239, 232, 0.12);
 
-  --line: rgba(244, 242, 236, 0.12);
-  --line-strong: rgba(244, 242, 236, 0.24);
+  --line: rgba(240, 239, 232, 0.12);
+  --line-strong: rgba(240, 239, 232, 0.22);
 }
 
 /* Smooth theme-switch transition applied briefly only during user toggles */
 .theme-transitioning,
 .theme-transitioning body,
+.theme-transitioning .section,
 .theme-transitioning .site-header,
 .theme-transitioning .mobile-menu,
 .theme-transitioning .specimen__frame,
@@ -131,11 +133,16 @@
 .theme-transitioning .project-spread__visual,
 .theme-transitioning .mockup,
 .theme-transitioning .mockup__chrome,
+.theme-transitioning .mockup--mongo,
+.theme-transitioning .mongo-tabs,
+.theme-transitioning .mongo-command,
+.theme-transitioning .mongo-output,
 .theme-transitioning .social-sidebar,
 .theme-transitioning .social-view--auth,
 .theme-transitioning .auth-preview,
 .theme-transitioning .auth-preview__input,
 .theme-transitioning .contact-section,
+.theme-transitioning .site-footer,
 .theme-transitioning .btn,
 .theme-transitioning .theme-toggle,
 .theme-transitioning .menu-toggle,
@@ -145,7 +152,7 @@
 .theme-transitioning .todo-item,
 .theme-transitioning .skill-row,
 .theme-transitioning .timeline__item {
-  transition: background-color 0.36s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease) !important;
+  transition: background-color 0.36s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease), box-shadow 0.32s var(--ease) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2873,6 +2880,293 @@ ul, ol {
   .mockup__dots {
     display: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Dark Theme Editorial Refinements (Scoped strictly to [data-theme="dark"])
+   Light theme remains 100% untouched.
+   -------------------------------------------------------------------------- */
+
+/* Header: lifted warm charcoal surface with subtle bottom hairline */
+[data-theme="dark"] .site-header {
+  border-bottom-color: rgba(240, 239, 232, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .site-header.is-scrolled {
+  border-bottom-color: rgba(240, 239, 232, 0.12);
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: var(--surface);
+  border-color: rgba(240, 239, 232, 0.18);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: var(--chrome-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+[data-theme="dark"] .menu-toggle {
+  background: var(--surface);
+  border-color: rgba(240, 239, 232, 0.18);
+}
+
+[data-theme="dark"] .mobile-menu {
+  background: var(--bg-subtle);
+}
+
+/* Subtle section alternation — warm charcoal rhythm, zero flat black wall */
+[data-theme="dark"] .hero,
+[data-theme="dark"] .experience,
+[data-theme="dark"] .skills,
+[data-theme="dark"] .contact-section {
+  background-color: var(--bg);
+}
+
+[data-theme="dark"] .about,
+[data-theme="dark"] .projects,
+[data-theme="dark"] .education {
+  background-color: var(--bg-subtle);
+}
+
+/* Quiet muted hierarchy on #171917 and #1E211F (passes WCAG AA >= 4.66:1) */
+[data-theme="dark"] .hero__meta-bar,
+[data-theme="dark"] .specimen__caption,
+[data-theme="dark"] .scroll-cue,
+[data-theme="dark"] .section-label,
+[data-theme="dark"] .timeline__place,
+[data-theme="dark"] .contact__cell-label,
+[data-theme="dark"] .site-footer__location,
+[data-theme="dark"] .site-footer__copy {
+  color: var(--muted-tertiary);
+}
+
+/* Hero architectural specimen: layered card surface + recessed drafting canvas */
+[data-theme="dark"] .specimen__frame {
+  background: var(--surface);
+  border-color: rgba(240, 239, 232, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="dark"] .specimen__frame:hover {
+  border-color: rgba(240, 239, 232, 0.28);
+}
+
+[data-theme="dark"] .specimen__canvas {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .specimen__layer {
+  background: var(--chrome-bg);
+  border-color: rgba(240, 239, 232, 0.14);
+  color: var(--ink-soft);
+}
+
+/* Buttons & focus states: refined, calm contrast without glare */
+[data-theme="dark"] .btn--primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+[data-theme="dark"] .btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-theme="dark"] .btn--secondary {
+  border-color: rgba(240, 239, 232, 0.2);
+}
+
+[data-theme="dark"] .btn--secondary:hover {
+  background: var(--surface);
+  border-color: rgba(240, 239, 232, 0.36);
+}
+
+[data-theme="dark"] .btn--light {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .btn--light:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-theme="dark"] .btn--ghost-dark {
+  border-color: rgba(240, 239, 232, 0.2);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .btn--ghost-dark:hover {
+  background: var(--surface);
+  border-color: rgba(240, 239, 232, 0.34);
+}
+
+[data-theme="dark"] .btn--ghost-dark.is-copied {
+  background: rgba(137, 152, 255, 0.18);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Projects: integrated warm charcoal layering, subtle borders & refined shadows */
+[data-theme="dark"] .project-spread__visual--stone {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .project-spread__visual--slate {
+  background: var(--bg-slate);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .mockup {
+  background: var(--bg-subtle);
+  border-color: rgba(240, 239, 232, 0.14);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .mockup__chrome {
+  background: var(--chrome-bg);
+  border-bottom-color: var(--line);
+}
+
+[data-theme="dark"] .mockup__tab.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-theme="dark"] .social-sidebar {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .social-avatar--dark {
+  background: var(--chrome-bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+[data-theme="dark"] .social-post-btn,
+[data-theme="dark"] .todo-add-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+[data-theme="dark"] .social-post-btn:hover,
+[data-theme="dark"] .todo-add-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-theme="dark"] .social-reply-box {
+  background: var(--surface);
+}
+
+[data-theme="dark"] .social-view--auth {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .auth-preview {
+  background: var(--surface);
+  border-color: rgba(240, 239, 232, 0.14);
+}
+
+[data-theme="dark"] .auth-preview__input,
+[data-theme="dark"] .todo-form input {
+  background: var(--bg);
+  border-color: rgba(240, 239, 232, 0.16);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .todo-form input::placeholder {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .todo-btn {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .todo-btn:hover {
+  border-color: rgba(240, 239, 232, 0.32);
+  color: var(--ink);
+}
+
+/* Project 03 card plate: elevated warm charcoal panel with recessed console */
+[data-theme="dark"] .project-spread--dark {
+  background: var(--surface);
+  border: 1px solid rgba(240, 239, 232, 0.12);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .project-spread__visual--dark {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .mockup--mongo {
+  background: var(--bg);
+  border-color: rgba(240, 239, 232, 0.14);
+}
+
+[data-theme="dark"] .mockup__chrome--dark {
+  background: var(--chrome-bg);
+  border-bottom-color: var(--line);
+}
+
+[data-theme="dark"] .mongo-tabs {
+  background: var(--bg-subtle);
+  border-bottom-color: var(--line);
+}
+
+[data-theme="dark"] .mongo-tab:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .mongo-command {
+  background: var(--bg-subtle);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .mongo-command code {
+  color: var(--ink);
+}
+
+[data-theme="dark"] .mongo-output {
+  background: #1A1D1B;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+[data-theme="dark"] .json-str { color: #A9D1B5; }
+[data-theme="dark"] .json-bool { color: #E3C184; }
+
+/* Contact & Footer: warm charcoal hairline framing */
+[data-theme="dark"] .contact-section {
+  border-top: 1px solid var(--line);
+}
+
+[data-theme="dark"] .contact__email-display {
+  color: var(--ink);
+  border-bottom-color: rgba(240, 239, 232, 0.24);
+}
+
+[data-theme="dark"] .contact__email-display:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
