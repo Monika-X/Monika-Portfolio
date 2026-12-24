@@ -10,6 +10,77 @@
   document.documentElement.classList.add('js-ready');
 
   /* ------------------------------------------------------------------------
+     0. Light / Dark Theme Toggle (Persistence + OS Preference + Smooth Fade)
+     ------------------------------------------------------------------------ */
+  const themeToggle = document.getElementById('themeToggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  let transitionTimer = null;
+
+  const getStoredTheme = () => {
+    try {
+      const value = localStorage.getItem('theme');
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyTheme = (theme, { persist = false, animate = false } = {}) => {
+    const root = document.documentElement;
+    if (animate && !prefersReducedMotion) {
+      root.classList.add('theme-transitioning');
+      window.clearTimeout(transitionTimer);
+      transitionTimer = window.setTimeout(() => {
+        root.classList.remove('theme-transitioning');
+      }, 380);
+    }
+
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#141615' : '#F5F3EE');
+    }
+
+    if (themeToggle) {
+      const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {
+        // Ignore storage errors (e.g., private browsing restrictions)
+      }
+    }
+  };
+
+  // Sync button label & meta with the theme applied by the inline <head> script
+  const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next, { persist: true, animate: true });
+    });
+  }
+
+  // Respect OS theme changes only when the user has not explicitly picked a theme
+  const handleSystemThemeChange = (event) => {
+    if (!getStoredTheme()) {
+      applyTheme(event.matches ? 'dark' : 'light', { animate: true });
+    }
+  };
+  if (typeof colorSchemeQuery.addEventListener === 'function') {
+    colorSchemeQuery.addEventListener('change', handleSystemThemeChange);
+  } else if (typeof colorSchemeQuery.addListener === 'function') {
+    colorSchemeQuery.addListener(handleSystemThemeChange);
+  }
+
+  /* ------------------------------------------------------------------------
      1. Dynamic Footer Year & Live Chennai IST Clock
      ------------------------------------------------------------------------ */
   const yearEl = document.getElementById('currentYear');

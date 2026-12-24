@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monika G. — Freelance &amp; Full Stack Web Developer</title>
   <meta name="description" content="Monika G. is a freelance web developer and full stack developer based in Chennai, India, crafting responsive interfaces and meaningful web experiences.">
   <meta name="theme-color" content="#F5F3EE">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#141615' : '#F5F3EE');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <meta property="og:title" content="Monika G. — Freelance &amp; Full Stack Web Developer">
   <meta property="og:description" content="Building digital experiences with purpose. Responsive frontend interfaces and full-stack web applications from Chennai, India.">
   <meta property="og:type" content="website">
@@ -38,28 +53,46 @@
         </span>
       </div>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link is-active" href="#home" data-nav="home">Home</a></li>
-          <li><a class="site-nav__link" href="#about" data-nav="about">About</a></li>
-          <li><a class="site-nav__link" href="#experience" data-nav="experience">Experience</a></li>
-          <li><a class="site-nav__link" href="#projects" data-nav="projects">Projects</a></li>
-          <li><a class="site-nav__link" href="#skills" data-nav="skills">Skills</a></li>
-          <li><a class="site-nav__link" href="#contact" data-nav="contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link is-active" href="#home" data-nav="home">Home</a></li>
+            <li><a class="site-nav__link" href="#about" data-nav="about">About</a></li>
+            <li><a class="site-nav__link" href="#experience" data-nav="experience">Experience</a></li>
+            <li><a class="site-nav__link" href="#projects" data-nav="projects">Projects</a></li>
+            <li><a class="site-nav__link" href="#skills" data-nav="skills">Skills</a></li>
+            <li><a class="site-nav__link" href="#contact" data-nav="contact">Contact</a></li>
+          </ul>
+        </nav>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobileMenu"
-      >
-        <span class="menu-toggle__line"></span>
-        <span class="menu-toggle__line"></span>
-      </button>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          title="Switch to dark theme"
+        >
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.25" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.28 5.28l1.7 1.7M17.02 17.02l1.7 1.7M18.72 5.28l-1.7 1.7M6.98 17.02l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -760,7 +793,14 @@
           </a>
 
           <div class="contact__buttons">
-            <a class="btn btn--light" href="mailto:monika26106@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Monika%20G">
+            <a
+              class="btn btn--light"
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=monika26106@gmail.com&amp;su=Project%20Inquiry%20%E2%80%94%20Monika%20G"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open Gmail compose"
+              aria-label="Send an email to Monika G. via Gmail (opens in a new tab)"
+            >
               <span>Send an Email</span>
               <svg class="btn__icon btn__icon--diag" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
