@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monika G. — Freelance &amp; Full Stack Web Developer</title>
+  <meta name="description" content="Monika G. is a freelance web developer and full stack developer based in Chennai, India, crafting responsive interfaces and meaningful web experiences.">
+  <meta name="theme-color" content="#F5F3EE">
+  <meta property="og:title" content="Monika G. — Freelance &amp; Full Stack Web Developer">
+  <meta property="og:description" content="Building digital experiences with purpose. Responsive frontend interfaces and full-stack web applications from Chennai, India.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171717'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F3EE' font-family='sans-serif' font-weight='700' font-size='17'%3EM%3C/text%3E%3Crect x='23' y='21' width='4' height='4' fill='%235267E8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Reading progress hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgress"></span>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner container">
+      <div class="site-brand">
+        <a class="wordmark" href="#home" aria-label="Monika G. — Home">
+          MONIKA G<span class="wordmark__dot">.</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="availability" aria-label="Availability status">
+          <span class="availability__dot" aria-hidden="true"></span>
+          <span class="availability__text">Available for opportunities</span>
+        </span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link is-active" href="#home" data-nav="home">Home</a></li>
+          <li><a class="site-nav__link" href="#about" data-nav="about">About</a></li>
+          <li><a class="site-nav__link" href="#experience" data-nav="experience">Experience</a></li>
+          <li><a class="site-nav__link" href="#projects" data-nav="projects">Projects</a></li>
+          <li><a class="site-nav__link" href="#skills" data-nav="skills">Skills</a></li>
+          <li><a class="site-nav__link" href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" hidden>
+    <div class="mobile-menu__inner container">
+      <div class="mobile-menu__status">
+        <span class="availability__dot" aria-hidden="true"></span>
+        <span>Available for opportunities</span>
+      </div>
+
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="#home"><span class="mobile-menu__num">00</span>Home</a></li>
+          <li><a class="mobile-menu__link" href="#about"><span class="mobile-menu__num">01</span>About</a></li>
+          <li><a class="mobile-menu__link" href="#experience"><span class="mobile-menu__num">02</span>Experience</a></li>
+          <li><a class="mobile-menu__link" href="#projects"><span class="mobile-menu__num">03</span>Projects</a></li>
+          <li><a class="mobile-menu__link" href="#skills"><span class="mobile-menu__num">04</span>Skills</a></li>
+          <li><a class="mobile-menu__link" href="#education"><span class="mobile-menu__num">05</span>Education</a></li>
+          <li><a class="mobile-menu__link" href="#contact"><span class="mobile-menu__num">06</span>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__meta">
+        <a href="mailto:monika26106@gmail.com">monika26106@gmail.com</a>
+        <a href="tel:+916369903449">+91 6369903449</a>
+        <div class="mobile-menu__socials">
+          <a href="https://www.linkedin.com/in/monika-g-44b712227" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <p class="mobile-menu__location">Chennai, Tamil Nadu, India.</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero__container">
+        <div class="hero__meta-bar reveal-fade">
+          <p class="hero__location">Based in Chennai, India.</p>
+          <p class="hero__coordinates">
+            <span>13.0827° N, 80.2707° E</span>
+            <span class="hero__sep" aria-hidden="true">/</span>
+            <span id="chennaiClock" aria-label="Local time in Chennai, India">IST --:--</span>
+          </p>
+        </div>
+
+        <div class="hero__grid">
+          <div class="hero__content">
+            <p class="hero__role reveal-fade">
+              <span class="hero__role-rule" aria-hidden="true"></span>
+              <span>Frontend Development / Full Stack Development</span>
+            </p>
+
+            <h1 class="hero__title" id="hero-heading">
+              <span class="line-mask"><span class="line-mask__inner">Building digital</span></span>
+              <span class="line-mask"><span class="line-mask__inner">experiences with</span></span>
+              <span class="line-mask"><span class="line-mask__inner">purpose<span class="accent-dot">.</span></span></span>
+            </h1>
+
+            <p class="hero__lead reveal-fade">
+              I'm Monika, a freelance web developer focused on crafting responsive interfaces and meaningful web experiences.
+            </p>
+
+            <div class="hero__actions reveal-fade">
+              <a class="btn btn--primary" href="#projects">
+                <span>Explore My Work</span>
+                <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                </svg>
+              </a>
+              <a class="btn btn--secondary" href="#contact">
+                <span>Let's Connect</span>
+                <svg class="btn__icon btn__icon--diag" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Original Editorial Architectural Specimen (pure CSS + typography + subtle pointer motion) -->
+          <div class="hero__visual reveal-fade" aria-hidden="true">
+            <div class="specimen" id="heroSpecimen">
+              <div class="specimen__frame">
+                <span class="specimen__corner specimen__corner--tl"></span>
+                <span class="specimen__corner specimen__corner--tr"></span>
+                <span class="specimen__corner specimen__corner--bl"></span>
+                <span class="specimen__corner specimen__corner--br"></span>
+
+                <div class="specimen__header">
+                  <span>EDITION &nbsp;2026</span>
+                  <span class="specimen__accent-tag">PORTFOLIO INDEX</span>
+                </div>
+
+                <div class="specimen__canvas">
+                  <div class="specimen__grid-lines">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="specimen__orbit"></div>
+                  <div class="specimen__axis-v"></div>
+                  <div class="specimen__axis-h"></div>
+                  <span class="specimen__crosshair"></span>
+
+                  <div class="specimen__glyph" id="specimenGlyph">M</div>
+                  <div class="specimen__glyph-sub">G.</div>
+
+                  <div class="specimen__layers" id="specimenLayers">
+                    <div class="specimen__layer specimen__layer--1">
+                      <span class="specimen__layer-idx">01</span>
+                      <span>INTERFACE</span>
+                    </div>
+                    <div class="specimen__layer specimen__layer--2">
+                      <span class="specimen__layer-idx">02</span>
+                      <span>LOGIC</span>
+                    </div>
+                    <div class="specimen__layer specimen__layer--3">
+                      <span class="specimen__layer-idx">03</span>
+                      <span>DATABASE</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="specimen__footer">
+                  <div class="specimen__swatch-row">
+                    <span class="swatch swatch--ink"></span>
+                    <span class="swatch swatch--ivory"></span>
+                    <span class="swatch swatch--accent"></span>
+                  </div>
+                  <span>HTML · CSS · JS · MERN</span>
+                </div>
+              </div>
+              <div class="specimen__caption">
+                <span>FIG. 01 — EDITORIAL GRID SYSTEM</span>
+                <span>MONIKA G.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__bottom reveal-fade">
+          <a class="scroll-cue" href="#about">
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+            <span>Scroll to explore</span>
+          </a>
+
+          <ol class="hero__index" aria-label="Portfolio sections">
+            <li><a href="#about"><span>01</span> About</a></li>
+            <li><a href="#experience"><span>02</span> Experience</a></li>
+            <li><a href="#projects"><span>03</span> Projects</a></li>
+            <li><a href="#skills"><span>04</span> Skills</a></li>
+            <li><a href="#education"><span>05</span> Education</a></li>
+            <li><a href="#contact"><span>06</span> Contact</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="editorial-grid">
+          <div class="about__rail">
+            <p class="section-label reveal">01 / About</p>
+            <h2 class="section-title reveal" id="about-heading">A little about me<span class="accent-dot">.</span></h2>
+
+            <dl class="identity-ledger reveal">
+              <div class="identity-ledger__row">
+                <dt>Name</dt>
+                <dd>Monika G</dd>
+              </div>
+              <div class="identity-ledger__row">
+                <dt>Degree</dt>
+                <dd>B.E. Electrical &amp; Electronics Engineering</dd>
+              </div>
+              <div class="identity-ledger__row">
+                <dt>Current Role</dt>
+                <dd>Freelance Web Developer</dd>
+              </div>
+              <div class="identity-ledger__row">
+                <dt>Internship</dt>
+                <dd>Web Developer Intern at 8 Queens</dd>
+              </div>
+              <div class="identity-ledger__row">
+                <dt>Location</dt>
+                <dd>Chennai, Tamil Nadu, India</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about__body">
+            <p class="about__lead reveal">
+              I'm a B.E. Electrical and Electronics Engineering graduate who found my craft on the web — building responsive interfaces and full-stack applications that feel clear, reliable, and well put together.
+            </p>
+
+            <div class="about__paragraphs reveal">
+              <p>
+                Whether I'm shaping a layout in HTML, CSS, and JavaScript or connecting a React frontend to a Node.js and database backend, I care about the details people actually notice: clean hierarchy, fast responsiveness across screens, and code that stays readable as a project grows.
+              </p>
+              <p>
+                Currently, I work remotely as a Freelance Web Developer at MR Coders Hub, following my Web Developer Internship at 8 Queens in Chennai. I enjoy solving practical problems, refining user interfaces, and steadily expanding my grasp of modern web technologies.
+              </p>
+            </div>
+
+            <div class="about__pillars reveal">
+              <article class="pillar">
+                <span class="pillar__num">A</span>
+                <h3 class="pillar__title">Responsive Interfaces</h3>
+                <p class="pillar__text">Clean, readable layouts crafted to adapt naturally across desktop, tablet, and mobile screens.</p>
+              </article>
+              <article class="pillar">
+                <span class="pillar__num">B</span>
+                <h3 class="pillar__title">Full-Stack Foundations</h3>
+                <p class="pillar__text">Practical experience across React.js, Node.js, Express.js, REST APIs, MongoDB, and MySQL.</p>
+              </article>
+              <article class="pillar">
+                <span class="pillar__num">C</span>
+                <h3 class="pillar__title">Continuous Learning</h3>
+                <p class="pillar__text">Approaching every project with curiosity, structured problem-solving, and attention to fundamentals.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="section experience" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">02 / Experience</p>
+          <div class="section-head__row">
+            <h2 class="section-title" id="experience-heading">Where I've worked<span class="accent-dot">.</span></h2>
+            <p class="section-head__note">Practical frontend and full-stack experience across remote freelance work and agency internship.</p>
+          </div>
+        </div>
+
+        <ol class="timeline" aria-label="Work experience timeline">
+          <li class="timeline__item reveal">
+            <div class="timeline__meta">
+              <p class="timeline__date">June 2026 – Present</p>
+              <p class="timeline__place">Work From Home</p>
+              <span class="timeline__status">
+                <span class="timeline__status-dot" aria-hidden="true"></span>
+                Current Role
+              </span>
+            </div>
+
+            <div class="timeline__role-col">
+              <h3 class="timeline__role">Freelance Web Developer</h3>
+              <p class="timeline__org">MR Coders Hub</p>
+            </div>
+
+            <div class="timeline__details">
+              <ul class="timeline__list">
+                <li>Develop responsive frontend websites using HTML, CSS, and JavaScript.</li>
+                <li>Build full-stack web applications using the MERN stack.</li>
+                <li>Work with MongoDB and MySQL databases.</li>
+                <li>Integrate REST APIs.</li>
+                <li>Use Git and GitHub for version control.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__meta">
+              <p class="timeline__date">July 2024 – August 2024</p>
+              <p class="timeline__place">Chennai, India</p>
+            </div>
+
+            <div class="timeline__role-col">
+              <h3 class="timeline__role">Web Developer Intern</h3>
+              <p class="timeline__org">8 Queens</p>
+            </div>
+
+            <div class="timeline__details">
+              <ul class="timeline__list">
+                <li>Worked on responsive web interface development.</li>
+                <li>Gained practical exposure to frontend and backend components.</li>
+                <li>Contributed to website development and database structuring.</li>
+                <li>Focused on website responsiveness and performance.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">03 / Projects</p>
+          <div class="section-head__row">
+            <h2 class="section-title" id="projects-heading">Selected work<span class="accent-dot">.</span></h2>
+            <p class="section-head__note">
+              Interactive interface previews representing each build. Source repositories and profile activity live on
+              <a class="inline-link" href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects__list">
+          <!-- PROJECT 01: Twitter Clone – MERN Stack -->
+          <article class="project-spread reveal" aria-labelledby="project-twitter-title">
+            <div class="project-spread__visual project-spread__visual--stone">
+              <div class="mockup mockup--social" aria-label="Interactive Twitter Clone interface preview">
+                <div class="mockup__chrome">
+                  <div class="mockup__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="mockup__label">Interactive UI Preview · Sample Feed</span>
+                  <div class="mockup__tabs" role="tablist" aria-label="Twitter clone preview tabs">
+                    <button class="mockup__tab is-active" type="button" role="tab" aria-selected="true" data-social-tab="feed">Feed</button>
+                    <button class="mockup__tab" type="button" role="tab" aria-selected="false" data-social-tab="auth">Auth</button>
+                  </div>
+                </div>
+
+                <!-- Feed View -->
+                <div class="social-view" data-social-panel="feed">
+                  <div class="social-layout">
+                    <div class="social-sidebar" aria-hidden="true">
+                      <span class="social-logo">m<span>.</span></span>
+                      <span class="social-nav-bar is-active"></span>
+                      <span class="social-nav-bar"></span>
+                      <span class="social-nav-bar"></span>
+                      <span class="social-nav-bar short"></span>
+                    </div>
+
+                    <div class="social-main">
+                      <form class="social-composer" id="socialComposer" aria-label="Post a sample preview note">
+                        <div class="social-avatar" aria-hidden="true">MG</div>
+                        <div class="social-composer__body">
+                          <label class="sr-only" for="socialInput">Write a sample post</label>
+                          <input
+                            id="socialInput"
+                            type="text"
+                            maxlength="120"
+                            placeholder="Try posting a sample update..."
+                            autocomplete="off"
+                          >
+                          <div class="social-composer__actions">
+                            <span class="social-hint">Local preview state</span>
+                            <button class="social-post-btn" type="submit">Post</button>
+                          </div>
+                        </div>
+                      </form>
+
+                      <div class="social-feed" id="socialFeed">
+                        <article class="social-post">
+                          <div class="social-post__head">
+                            <div class="social-post__author">
+                              <span class="social-avatar social-avatar--dark" aria-hidden="true">AR</span>
+                              <div>
+                                <strong>Sample Developer</strong>
+                                <span>@dev_preview</span>
+                              </div>
+                            </div>
+                            <button class="social-follow-btn" type="button" data-follow-btn aria-pressed="false">Follow</button>
+                          </div>
+                          <p class="social-post__text">Designing clean REST endpoints before wiring React components keeps the whole MERN stack predictable.</p>
+                          <div class="social-post__actions">
+                            <button class="social-action" type="button" data-like-btn aria-pressed="false">
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 13.5S2.5 10.2 2.5 5.9A3 3 0 0 1 8 4.2a3 3 0 0 1 5.5 1.7c0 4.3-5.5 7.6-5.5 7.6Z" stroke="currentColor" stroke-width="1.4"/>
+                              </svg>
+                              <span data-like-label>Like</span>
+                            </button>
+                            <button class="social-action" type="button" data-comment-toggle aria-expanded="false">
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 3.5h10v7H6.8L3.5 13v-2.5H3v-7Z" stroke="currentColor" stroke-width="1.4"/>
+                              </svg>
+                              <span>Reply</span>
+                            </button>
+                          </div>
+                          <div class="social-reply-box" hidden>
+                            <p class="social-reply-note">Sample comment thread: clear schema design pays off quickly.</p>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Auth View -->
+                <div class="social-view social-view--auth" data-social-panel="auth" hidden>
+                  <div class="auth-preview">
+                    <p class="auth-preview__eyebrow">AUTHENTICATION FLOW PREVIEW</p>
+                    <p class="auth-preview__title">Sign in to continue</p>
+                    <div class="auth-preview__field">
+                      <span>Email address</span>
+                      <div class="auth-preview__input">user@example.com</div>
+                    </div>
+                    <div class="auth-preview__field">
+                      <span>Password</span>
+                      <div class="auth-preview__input">••••••••••••</div>
+                    </div>
+                    <div class="auth-preview__foot">
+                      <span class="auth-preview__pill">JWT / Session Flow</span>
+                      <button class="social-post-btn" type="button" data-social-tab="feed">Back to Feed</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-spread__info">
+              <div class="project-spread__top">
+                <span class="project-num">01</span>
+                <span class="project-category">Full Stack Web App</span>
+              </div>
+
+              <h3 class="project-title" id="project-twitter-title">Twitter Clone – MERN Stack</h3>
+
+              <p class="project-desc">
+                A social media web application featuring user authentication, tweet posting, likes, comments, and follow functionality — connecting a React interface to a Node.js, Express, and MongoDB backend.
+              </p>
+
+              <ul class="project-highlights">
+                <li>User authentication flow</li>
+                <li>Tweet posting, likes &amp; comments</li>
+                <li>Follow and unfollow interactions</li>
+              </ul>
+
+              <p class="project-stack">MERN Stack &nbsp;|&nbsp; React &nbsp;|&nbsp; Node.js &nbsp;|&nbsp; Express &nbsp;|&nbsp; MongoDB</p>
+
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">
+                  <span>View GitHub Profile</span>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                  </svg>
+                </a>
+                <span class="project-note">Preview uses local sample state</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: React To-Do List -->
+          <article class="project-spread project-spread--reverse reveal" aria-labelledby="project-todo-title">
+            <div class="project-spread__info">
+              <div class="project-spread__top">
+                <span class="project-num">02</span>
+                <span class="project-category">Frontend Application</span>
+              </div>
+
+              <h3 class="project-title" id="project-todo-title">React To-Do List</h3>
+
+              <p class="project-desc">
+                A focused task management application built with React.js for organizing everyday tasks cleanly — supporting creating, editing, completing, and deleting entries without visual clutter.
+              </p>
+
+              <ul class="project-highlights">
+                <li>Add new tasks instantaneously</li>
+                <li>Inline editing and completion toggle</li>
+                <li>Direct delete controls &amp; clear state flow</li>
+              </ul>
+
+              <p class="project-stack">React.js &nbsp;|&nbsp; JavaScript</p>
+
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">
+                  <span>View GitHub Profile</span>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                  </svg>
+                </a>
+                <span class="project-note">Try add, edit &amp; delete inside preview</span>
+              </div>
+            </div>
+
+            <div class="project-spread__visual project-spread__visual--slate">
+              <div class="mockup mockup--todo" aria-label="Interactive React To-Do List interface preview">
+                <div class="mockup__chrome">
+                  <div class="mockup__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="mockup__label">Interactive UI Preview · Task Board</span>
+                  <span class="todo-summary" id="todoSummary" aria-live="polite">3 open</span>
+                </div>
+
+                <div class="todo-app">
+                  <form class="todo-form" id="todoForm" aria-label="Add a sample task">
+                    <label class="sr-only" for="todoInput">Task name</label>
+                    <input
+                      id="todoInput"
+                      type="text"
+                      maxlength="72"
+                      placeholder="Add a task to try this preview..."
+                      autocomplete="off"
+                    >
+                    <button class="todo-add-btn" type="submit">Add Task</button>
+                  </form>
+
+                  <ul class="todo-list" id="todoList"></ul>
+
+                  <div class="todo-footer">
+                    <span class="todo-hint">Click Edit to rename · Enter to save</span>
+                    <button class="todo-clear-btn" id="todoClearBtn" type="button">Clear completed</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: MongoDB CRUD Application (Dark Plate Contrast) -->
+          <article class="project-spread project-spread--dark reveal" aria-labelledby="project-mongo-title">
+            <div class="project-spread__visual project-spread__visual--dark">
+              <div class="mockup mockup--mongo" aria-label="Interactive MongoDB CRUD operation preview">
+                <div class="mockup__chrome mockup__chrome--dark">
+                  <div class="mockup__dots mockup__dots--dark" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="mockup__label">collection: projects_demo</span>
+                  <span class="mongo-status" id="mongoStatus" aria-live="polite">200 OK</span>
+                </div>
+
+                <div class="mongo-tabs" role="tablist" aria-label="CRUD operations">
+                  <button class="mongo-tab is-active" type="button" role="tab" aria-selected="true" data-crud-op="read">READ</button>
+                  <button class="mongo-tab" type="button" role="tab" aria-selected="false" data-crud-op="create">CREATE</button>
+                  <button class="mongo-tab" type="button" role="tab" aria-selected="false" data-crud-op="update">UPDATE</button>
+                  <button class="mongo-tab" type="button" role="tab" aria-selected="false" data-crud-op="delete">DELETE</button>
+                </div>
+
+                <div class="mongo-console">
+                  <div class="mongo-command">
+                    <span class="mongo-prompt">&gt;</span>
+                    <code id="mongoCommand">db.records.find({ status: "active" })</code>
+                    <button class="mongo-run-btn" id="mongoRunBtn" type="button">Run</button>
+                  </div>
+
+                  <pre class="mongo-output" id="mongoOutput" aria-live="polite"></pre>
+
+                  <div class="mongo-foot">
+                    <span id="mongoFootNote">Showing local simulated document state</span>
+                    <button class="mongo-reset-btn" id="mongoResetBtn" type="button">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-spread__info project-spread__info--dark">
+              <div class="project-spread__top">
+                <span class="project-num">03</span>
+                <span class="project-category">Database Operations</span>
+              </div>
+
+              <h3 class="project-title" id="project-mongo-title">MongoDB CRUD Application</h3>
+
+              <p class="project-desc">
+                A structured database project implementing core Create, Read, Update, and Delete workflows with MongoDB — focused on clean document modeling, predictable queries, and reliable data handling.
+              </p>
+
+              <ul class="project-highlights">
+                <li>Create &amp; persist structured documents</li>
+                <li>Query and read records cleanly</li>
+                <li>Update fields and delete entries safely</li>
+              </ul>
+
+              <p class="project-stack">MongoDB &nbsp;|&nbsp; Database Operations</p>
+
+              <div class="project-actions">
+                <a class="project-link project-link--dark" href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">
+                  <span>View GitHub Profile</span>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                  </svg>
+                </a>
+                <span class="project-note">Simulated console — no live DB</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">04 / Skills</p>
+          <div class="section-head__row">
+            <h2 class="section-title" id="skills-heading">Capabilities &amp; stack<span class="accent-dot">.</span></h2>
+            <p class="section-head__note">Core technologies, languages, and tools I work with across frontend and full-stack projects.</p>
+          </div>
+        </div>
+
+        <div class="skills-ledger" id="skillsLedger">
+          <div class="skill-row reveal">
+            <span class="skill-row__num">01</span>
+            <h3 class="skill-row__cat">Frontend Development</h3>
+            <ul class="skill-row__items">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>React.js</li>
+              <li>Responsive Web Design</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal">
+            <span class="skill-row__num">02</span>
+            <h3 class="skill-row__cat">Backend Development</h3>
+            <ul class="skill-row__items">
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>REST API Integration</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal">
+            <span class="skill-row__num">03</span>
+            <h3 class="skill-row__cat">Databases</h3>
+            <ul class="skill-row__items">
+              <li>MongoDB</li>
+              <li>MySQL</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal">
+            <span class="skill-row__num">04</span>
+            <h3 class="skill-row__cat">Programming</h3>
+            <ul class="skill-row__items">
+              <li>Java</li>
+              <li>Problem Solving</li>
+              <li>DSA Basics</li>
+            </ul>
+          </div>
+
+          <div class="skill-row reveal">
+            <span class="skill-row__num">05</span>
+            <h3 class="skill-row__cat">Tools &amp; Technologies</h3>
+            <ul class="skill-row__items">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+              <li>IntelliJ IDEA</li>
+              <li>Postman</li>
+              <li>MongoDB Compass</li>
+              <li>MySQL Workbench</li>
+            </ul>
+          </div>
+
+          <div class="skill-row skill-row--additional reveal">
+            <span class="skill-row__num">06</span>
+            <h3 class="skill-row__cat">Additional Knowledge</h3>
+            <ul class="skill-row__items">
+              <li>Docker Basics</li>
+              <li>AWS Fundamentals</li>
+              <li>System Design Basics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="section education" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="education__frame reveal">
+          <div class="education__head">
+            <p class="section-label">05 / Education</p>
+            <h2 class="sr-only" id="education-heading">Education</h2>
+            <p class="education__years" aria-label="2021 to 2025">2021<span class="education__dash">—</span>2025</p>
+          </div>
+
+          <div class="education__body">
+            <p class="education__degree">B.E. Electrical and Electronics Engineering</p>
+            <p class="education__school">University College of Engineering, Arni</p>
+            <div class="education__meta">
+              <span class="education__cgpa">CGPA: 7.5 / 10</span>
+              <span class="education__note">Undergraduate degree grounding analytical thinking, circuits, and structured engineering problem-solving.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION & FOOTER (Dark Editorial Closing Act) -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact__top reveal">
+          <p class="section-label section-label--dark">06 / Contact</p>
+          <p class="contact__status">
+            <span class="availability__dot" aria-hidden="true"></span>
+            <span>Open for freelance projects &amp; web development roles</span>
+          </p>
+        </div>
+
+        <h2 class="contact__title reveal" id="contact-heading">
+          Have something<br>
+          interesting in mind<span class="accent-dot">?</span>
+        </h2>
+
+        <p class="contact__lead reveal">Let's connect and build something meaningful.</p>
+
+        <div class="contact__cta-row reveal">
+          <a class="contact__email-display" href="mailto:monika26106@gmail.com">
+            <span>monika26106@gmail.com</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </a>
+
+          <div class="contact__buttons">
+            <a class="btn btn--light" href="mailto:monika26106@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Monika%20G">
+              <span>Send an Email</span>
+              <svg class="btn__icon btn__icon--diag" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+              </svg>
+            </a>
+            <button class="btn btn--ghost-dark" id="copyEmailBtn" type="button" data-email="monika26106@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="7" height="7" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M10.5 5.5v-2h-7v7h2" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span id="copyEmailLabel">Copy Email</span>
+            </button>
+          </div>
+          <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="contact__ledger reveal">
+          <div class="contact__cell">
+            <p class="contact__cell-label">Email</p>
+            <a class="contact__cell-link" href="mailto:monika26106@gmail.com">monika26106@gmail.com</a>
+          </div>
+          <div class="contact__cell">
+            <p class="contact__cell-label">Phone</p>
+            <a class="contact__cell-link" href="tel:+916369903449">+91 6369903449</a>
+          </div>
+          <div class="contact__cell">
+            <p class="contact__cell-label">LinkedIn</p>
+            <a class="contact__cell-link" href="https://www.linkedin.com/in/monika-g-44b712227" target="_blank" rel="noopener noreferrer">linkedin.com/in/monika-g ↗</a>
+          </div>
+          <div class="contact__cell">
+            <p class="contact__cell-label">GitHub</p>
+            <a class="contact__cell-link" href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">github.com/Monika-X ↗</a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="site-footer__brand">
+            <span class="wordmark wordmark--dark">MONIKA G<span class="wordmark__dot">.</span></span>
+            <span class="site-footer__location">Chennai, India.</span>
+          </div>
+
+          <ul class="site-footer__links" aria-label="Social and contact links">
+            <li><a href="https://www.linkedin.com/in/monika-g-44b712227" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/Monika-X" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:monika26106@gmail.com">Email</a></li>
+          </ul>
+
+          <div class="site-footer__right">
+            <p class="site-footer__copy">&copy; <span id="currentYear"></span> Monika G.</p>
+            <a class="back-to-top" href="#home" aria-label="Back to top">
+              <span>Top</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+              </svg>
+            </a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
