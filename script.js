@@ -273,23 +273,21 @@
   onScrollFrame();
 
   /* ------------------------------------------------------------------------
-     7. Hero Kinetic 5-Slice Monogram (rAF lerp that sleeps when settled)
+     7. Hero Sculptural Plate — Subtle Layered Depth (sleeps when settled)
      ------------------------------------------------------------------------ */
-  const plate = document.getElementById('monogramPlate');
-  const slices = Array.from(document.querySelectorAll('#monogramSlices .slice'));
-  const datum = document.getElementById('monogramDatum');
+  const plate = document.getElementById('artPlate');
+  const artLayers = plate ? Array.from(plate.querySelectorAll('[data-art-depth]')) : [];
 
-  if (plate && slices.length && finePointer && !reduced) {
+  if (plate && artLayers.length && finePointer && !reduced) {
     let tx = 0, ty = 0, cx = 0, cy = 0, rafId = null;
 
     const step = () => {
-      cx += (tx - cx) * 0.12;
-      cy += (ty - cy) * 0.12;
-      slices.forEach((s) => {
-        const d = parseFloat(s.dataset.depth || '1');
-        s.style.transform = `translate3d(${cx * 5 * d}px, ${cy * 14 * d}px, 0)`;
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      artLayers.forEach((layer) => {
+        const d = parseFloat(layer.dataset.artDepth || '1');
+        layer.style.transform = `translate3d(${(cx * 12 * d).toFixed(2)}px, ${(cy * 10 * d).toFixed(2)}px, 0)`;
       });
-      if (datum) datum.style.transform = `translateY(${cy * 36}px)`;
 
       if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
         rafId = window.requestAnimationFrame(step);
